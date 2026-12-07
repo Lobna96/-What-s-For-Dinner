@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <title>JS</title>
+</head>
+
+<body class="bg-cream">
+  <!-- Navbar -->
+  <nav class="navbar bg-white py-5 nav-sty">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-icon d-flex align-items-center justify-content-center">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <h1 class=" h5 mb-0 fw-bold fg-black">What's For Dinner</h1>
+          <small class="text-secondary">Your daily meal inspiration</small>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="nav-icon-btn" title="Saved">
+          <i class="fa-solid fa-bookmark"></i>
+        </button>
+        <button type="button" class="nav-icon-btn" title="History">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <button type="button" class="nav-icon-btn" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <div class="avatar-ring">
+          <img src="images/avatar-3.jpg" alt="User" class="w-100 h-100 object-fit-cover rounded-circle" />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Card -->
+  <main class="container my-4 my-lg-5 big-cont" id="app-main">
+    <div class="recipe-card bg-white shadow-sm overflow-hidden">
+      <div class="row g-0">
+
+        <div class="col-lg-5 position-relative recipe-left-col">
+          <img id="recipe-img" src="images/photo-1621996346565-e3dbc646d9a9.jpg" alt="Creamy Spaghetti Carbonara"
+            class="recipe-cover-img" />
+
+          <div class="rating-badge bg-white rounded-pill px-3 py-2 shadow-sm d-flex align-items-center gap-1">
+            <i class="fa-solid fa-star text-amber small"></i>
+            <span id="recipe-rating" class="fw-bold small text-dark">4.8</span>
+            <span id="recipe-reviews" class="text-secondary small">(234 reviews)</span>
+          </div>
+
+          <div class="stats-overlay bg-white shadow p-3">
+            <div class="row g-2 text-center align-items-center mx-0">
+              <div class="col-4">
+                <i class="fa-solid fa-clock icon-prep fs-5 mb-1 d-block"></i>
+                <small class="text-secondary d-block">Prep Time</small>
+                <strong id="prep-time" class="text-dark">15 min</strong>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-fire-flame-curved icon-cook fs-5 mb-1 d-block"></i>
+                <small class="text-secondary d-block">Cook Time</small>
+                <strong id="cook-time" class="text-dark">20 min</strong>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-users icon-servings fs-5 mb-1 d-block"></i>
+                <small class="text-secondary d-block">Servings</small>
+                <strong id="servings" class="text-dark">4 people</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 p-4 p-lg-5 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span id="recipe-difficulty" class="badge rounded-pill badge-green px-3 py-2">
+                  Easy
+                </span>
+                <span id="recipe-cuisine" class="badge rounded-pill badge-blue px-3 py-2">
+                  Italian
+                </span>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="action-square-btn" title="Save recipe">
+                  <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <button type="button" class="action-square-btn" title="Share recipe">
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+              </div>
+            </div>
+
+            <h2 id="recipe-title" class="fw-bold text-dark mb-1">Creamy Spaghetti Carbonara</h2>
+            <p id="recipe-subtitle" class="text-secondary mb-3">
+              A classic Italian pasta dish with eggs, cheese, and pancetta
+            </p>
+
+            <div id="prep-warning" class="prep-alert d-none align-items-center gap-3 p-3 rounded-3 mb-3">
+              <i class="fa-solid fa-triangle-exclamation text-danger fs-5"></i>
+              <div>
+                <strong class="d-block text-danger small">Extended Preparation Time</strong>
+                <span class="small text-danger">This recipe requires more than 45 minutes to prepare. Plan
+                  accordingly!</span>
+              </div>
+            </div>
+
+            <ul class="nav nav-tabs recipe-tabs mb-3 " id="recipeTabs">
+              <li class="nav-item">
+                <button class="nav-link active" data-tab="ingredients" type="button">
+                  <i class="fa-solid fa-list-check me-1"></i> Ingredients
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-tab="instructions" type="button">
+                  <i class="fa-solid fa-book-open me-1"></i> Instructions
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-tab="nutrition" type="button">
+                  <i class="fa-solid fa-chart-pie me-1"></i> Nutrition
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-tab="tips" type="button">
+                  <i class="fa-solid fa-lightbulb me-1"></i> Chef's Tips
+                </button>
+              </li>
+            </ul>
+
+            <div id="tab-content" class="tab-box rounded-5 p-5 p-md-4 mb-4 "></div>
+          </div>
+
+          <div>
+            <button id="try-another-btn" type="button" class="btn btn-primary-gradient px-4 py-2 rounded-3 fw-semibold">
+              <i class="fa-solid fa-rotate me-2"></i> Try Another Recipe
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
